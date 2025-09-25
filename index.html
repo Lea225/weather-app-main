@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Mentor | Weather app</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;500;600;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/images/logo.svg" alt="logo" class="brand-logo">
+      </div>
+
+      <div class="controls">
+        <button id="unitBtn" class="units-btn" aria-haspopup="true" aria-expanded="false">
+          <img src="assets/images/icon-units.svg" alt="" aria-hidden="true">
+          <span>Units</span>
+          <img src="assets/images/icon-dropdown.svg" alt="" class="chev" aria-hidden="true">
+        </button>
+        <div id="unitsMenu" class="units-menu hidden" >
+          <button class="units-switch-btn">
+            Switch to imperial
+          </button>
+          <div class="units-divider"></div>
+          <div class="units-group">
+            <div class="units-subtitle">Temperature</div>
+            <label class="units-option">
+              <input type="radio" name="units" value="metric" checked>
+              Celsius (°C)
+              <span class="checkmark">
+                <img src="assets/images/icon-checkmark.svg" alt="Selected">
+              </span>
+            </label>
+            <label class="units-option">
+              <input type="radio" name="units" value="imperial">
+              Fahrenheit (°F)
+              <span class="checkmark">
+                <img src="assets/images/icon-checkmark.svg" alt="Selected">
+              </span>
+            </label>
+          </div>
+          <div class="units-group">
+            <div class="units-subtitle">Wind speed</div>
+            <label class="units-option">
+              <input type="radio" name="windUnits" value="kmh" checked>
+              km/h
+              <span class="checkmark">
+                <img src="assets/images/icon-checkmark.svg" alt="Selected">
+              </span>
+            </label>
+            <label class="units-option">
+              <input type="radio" name="windUnits" value="mph">
+              mph
+              <span class="checkmark">
+                <img src="assets/images/icon-checkmark.svg" alt="Selected">
+              </span>
+            </label>
+          </div>
+          <div class="units-group">
+            <div class="units-subtitle">Precipitation</div>
+            <label class="units-option">
+              <input type="radio" name="precipUnits" value="mm" checked>
+              Millimeters (mm)
+              <span class="checkmark">
+                <img src="assets/images/icon-checkmark.svg" alt="Selected">
+              </span>
+            </label>
+            <label class="units-option">
+              <input type="radio" name="precipUnits" value="inch">
+              Inches (in)
+              <span class="checkmark">
+                <img src="assets/images/icon-checkmark.svg" alt="Selected">
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenu principal qui sera masqué en cas d'erreur -->
+    <div id="mainContent">
+      <h1 class="hero">How's the sky looking today?</h1>
+
+      <div class="search-wrap">
+        <div class="search-input">
+          <img src="assets/images/icon-search.svg" alt="" class="icon-search">
+          <input id="searchInput" type="search" placeholder="Search for a city, e.g. New York" aria-label="Search city">
+        </div>
+        <button id="searchBtn" class="btn primary">Search</button>
+
+        <div id="suggestBox" class="suggest-box" hidden>
+          <div class="suggest-header">Suggestions</div>
+          <div id="suggestItems" class="suggest-items">
+            <!-- Les suggestions seront ajoutées ici dynamiquement -->
+          </div>
+          <div id="suggestLoading" class="suggest-loading" hidden>
+            <img src="assets/images/icon-loading.svg" alt="Loading..." class="loading-icon">
+            <span>Search in progress</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="grid">
+        <!-- LEFT -->
+        <main class="left-col">
+          <div id="mainCard" class="main-card" role="region" aria-live="polite">
+            <div class="main-left">
+              <div id="locationLabel" class="location">—</div>
+              <div id="dateLabel" class="date">—</div>
+            </div>
+
+            <div class="main-right">
+              <img id="weatherIconMain" class="weather-icon" src="assets/images/icon-sunny.webp" alt="">
+              <div id="tempLabel" class="temp">—</div>
+            </div>
+          </div>
+
+          <div id="metricsRow" class="metrics-row" aria-hidden="true">
+            <div class="metric">
+              <div class="metric-title">Feels like</div>
+              <div id="feelsLike" class="metric-value">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-title">Humidity</div>
+              <div id="humidity" class="metric-value">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-title">Wind</div>
+              <div id="wind" class="metric-value">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric-title">Precipitation</div>
+              <div id="precip" class="metric-value">—</div>
+            </div>
+          </div>
+
+          <h3 class="section-title">Daily forecast</h3>
+          <div id="daily" class="daily-list" role="list"></div>
+        </main>
+
+        <!-- RIGHT -->
+        <aside class="right-col">
+          <div class="hourly-header">
+            <h3>Hourly forecast</h3>
+            <select id="daySelect" aria-label="Select day"></select>
+          </div>
+
+          <div id="hourlyList" class="hourly-list" role="list"></div>
+        </aside>
+      </section>
+    </div>
+
+    <!-- Error box (when API fails) -->
+    <div id="errorBox" class="error-box" hidden>
+      <img src="assets/images/icon-error.svg" alt="error" class="error-ico">
+      <h1>Something went wrong</h1>
+      <p>We couldn't connect to the server (API error). Please check your connection or try again in a few moments.</p>
+      <button id="retryBtn" class="btn retry">
+        <img src="assets/images/icon-retry.svg" alt=""> Retry
+      </button>
+    </div>
+  </div>
+
+  <footer class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. Coded by Léa CHIDAS.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
